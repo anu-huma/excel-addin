@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Payroll Automation Utility</title>
+
+  <!-- Office JavaScript API -->
+  <script type="text/javascript" src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+
+  <!-- Fluent UI Core -->
+  <link rel="stylesheet" href="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-core/11.1.0/css/fabric.min.css" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="taskpane.css" />
+  <style>
+    #log {
+      font-family: monospace;
+      font-size: 12px;
+      background-color: #f9f9f9;
+      padding: 5px;
+      border: 1px solid #ddd;
+      max-height: 100px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body class="ms-Fabric">
+  <header class="ms-header">
+    <img src="../../assets/Huma_Logo.jpg" alt="Logo" width="60" height="25" />
+    <h1>Payroll Automation Utility</h1>
+  </header>
+
+  <main class="ms-welcome__main">
+    <div id="log"></div>
+
+    <label class="ms-font-m">Select Salary Range:</label>
+    <div class="slider-container">
+      <label for="minRange" class="ms-font-m">Min</label>
+      <input type="range" id="minRange" name="minRange" min="10000" max="50000" value="25000" class="slider" title="Select minimum salary" />
+      
+      <label for="maxRange" class="ms-font-m">Max</label>
+      <input type="range" id="maxRange" name="maxRange" min="30000" max="100000" value="95000" class="slider" title="Select maximum salary" />
+
+      <div class="range-values">
+        <span id="minValue">Min: ₹25000</span>
+        <span id="maxValue">Max: ₹95000</span>
+      </div>
+    </div>
+
+    <div class="ms-button-container">
+      <button id="btn-action1" class="ms-welcome__action ms-Button ms-Button--hero ms-font-m">
+        <i class="ms-Icon ms-Icon--Financial" aria-hidden="true"></i>
+        <span class="ms-Button-label">Salary Band Outliers</span>
+      </button>
+
+      <div role="button" id="btn-action2" class="ms-welcome__action ms-Button ms-Button--hero ms-font-m">
+        <i class="ms-Icon ms-Icon--Rocket" aria-hidden="true"></i>
+        <span class="ms-Button-label">Action 2</span>
+      </div>
+
+      <div role="button" id="btn-action3" class="ms-welcome__action ms-Button ms-Button--hero ms-font-m">
+        <i class="ms-Icon ms-Icon--LightningBolt" aria-hidden="true"></i>
+        <span class="ms-Button-label">Action 3</span>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- Main app logic -->
+  <script type="module" src="taskpane.js"></script>
+</body>
+</html>
